@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delicious Kitchen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+    <a class="brand" href="#"><span class="brand-mark">DK</span><span>Delicious Kitchen</span></a>
+    <div class="links"><a class="active" href="#">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cart-link" href="#cart">Cart <span id="count">0</span></a></div>
+</nav>
+<section class="banner">
+    <div class="banner-copy">
+        <p class="eyebrow"><span class="eyebrow-mark">✦</span> Made fresh, made with love</p>
+        <h1>Good food,<br><span>great mood.</span></h1>
+        <p class="tagline">Handcrafted favourites, made for your table.</p>
+        <a href="#menu" class="explore">Explore menu <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" role="img" aria-label="Delicious burger">
+        <div class="hero-ring"></div><span class="hero-spark spark-one">✦</span><span class="hero-spark spark-two">✦</span><span class="hero-food">🍔</span>
+        <div class="fresh-stamp"><span>FRESH</span><small>EVERY DAY</small></div>
+    </div>
+</section>
+<div class="container" id="menu">
+    <div class="section-heading"><div><p class="section-kicker">A taste of happiness</p><h2>Our Menu</h2><p class="subtitle">Thoughtfully made, impossible to resist.</p></div><div class="menu-note"><span>✦</span> Always fresh. Always delicious.</div></div>
+<form class="menu-search" id="menuSearch">
+    <div class="search-field">
+        <label for="searchInput">Search</label>
+        <input type="search" id="searchInput" placeholder="What are you craving?" autocomplete="off">
+    </div>
+    <div class="category-field">
+        <label for="categorySelect">Category</label>
+        <select id="categorySelect">
+            <option value="All">All categories</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burgers">Burgers</option>
+            <option value="Noodles">Noodles</option>
+            <option value="Sandwiches">Sandwiches</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Beverages">Beverages</option>
+        </select>
+    </div>
+    <button type="submit" aria-label="Search menu">Search <span aria-hidden="true">→</span></button>
+</form>
+<p id="searchStatus" class="search-status" aria-live="polite"></p>
+<div class="layout"><div class="menu">
+<div class="item" data-category="Pizza">
+    <div class="food-pic pizza-pic" role="img" aria-label="Cheese Pizza"><span class="food-label">Fan favourite</span><span class="food-emoji">🍕</span></div>
+    <div class="details"><h3>Cheese Pizza</h3><p>Loaded with cheese and veggies</p><div class="bottom"><b>₹199</b><button onclick="addToCart('Cheese Pizza', 199)">+ Add</button></div></div>
+</div>
+<div class="item" data-category="Burgers">
+    <div class="food-pic burger-pic" role="img" aria-label="Veg Burger"><span class="food-label">Best seller</span><span class="food-emoji">🍔</span></div>
+    <div class="details"><h3>Veg Burger</h3><p>Crispy patty with fresh lettuce</p><div class="bottom"><b>₹99</b><button onclick="addToCart('Veg Burger', 99)">+ Add</button></div></div>
+</div>
+<div class="item" data-category="Noodles">
+    <div class="food-pic noodles-pic" role="img" aria-label="Veg Noodles"><span class="food-label">Spicy &amp; nice</span><span class="food-emoji">🍜</span></div>
+    <div class="details"><h3>Veg Noodles</h3><p>Hot and spicy stir-fried noodles</p><div class="bottom"><b>₹120</b><button onclick="addToCart('Veg Noodles', 120)">+ Add</button></div></div>
+</div>
+<div class="item" data-category="Sandwiches">
+    <div class="food-pic sandwich-pic" role="img" aria-label="Grilled Sandwich"><span class="food-label">Fresh pick</span><span class="food-emoji">🥪</span></div>
+    <div class="details"><h3>Grilled Sandwich</h3><p>Fresh vegetables and cheese</p><div class="bottom"><b>₹80</b><button onclick="addToCart('Grilled Sandwich', 80)">+ Add</button></div></div>
+</div>
+<div class="item" data-category="Snacks">
+    <div class="food-pic fries-pic" role="img" aria-label="French Fries"><span class="food-label">Crunch time</span><span class="food-emoji">🍟</span></div>
+    <div class="details"><h3>French Fries</h3><p>Golden and crispy potato fries</p><div class="bottom"><b>₹79</b><button onclick="addToCart('French Fries', 79)">+ Add</button></div></div>
+</div>
+<div class="item" data-category="Beverages">
+    <div class="food-pic coffee-pic" role="img" aria-label="Cold Coffee"><span class="food-label">Cool down</span><span class="food-emoji">🥤</span></div>
+    <div class="details"><h3>Cold Coffee</h3><p>Chilled creamy coffee</p><div class="bottom"><b>₹89</b><button onclick="addToCart('Cold Coffee', 89)">+ Add</button></div></div>
+</div>
+</div><div class="cart" id="cart"><h2>Your Cart</h2><div id="cartItems"><p>Your cart is empty.</p></div><hr><div class="total"><h3>Total</h3><h3>₹<span id="total">0</span></h3></div><button class="order" onclick="placeOrder()">Place Order</button></div></div></div>
+<section class="story-section" id="about">
+    <div class="story-art" aria-hidden="true">
+        <div class="story-orbit"><span>🥗</span></div>
+        <div class="story-stamp">MADE WITH<br><strong>HEART</strong></div>
+    </div>
+    <div class="story-copy">
+        <p class="section-kicker">A little about us</p>
+        <h2>Good food.<br><em>Good people.</em></h2>
+        <p>At Delicious Kitchen, we believe the best moments happen around good food. We bring together comforting favourites, fresh ingredients, and the kind of flavour that makes you want one more bite.</p>
+        <p>Whether it’s a quick lunch or a cosy evening treat, we’re here to make your everyday a little more delicious.</p>
+        <a class="story-link" href="#menu">Find your favourite <span aria-hidden="true">→</span></a>
+    </div>
+</section>
+<section class="contact-section" id="contact">
+    <div>
+        <p class="section-kicker">We’re all ears</p>
+        <h2>Let’s talk<br><em>food.</em></h2>
+        <p>Questions, feedback, or a dish you’d love to see on our menu? Drop us a line—we’d love to hear from you.</p>
+    </div>
+    <a class="contact-card" href="mailto:deliciouskitchen@food.com">
+        <span class="contact-icon" aria-hidden="true">✉</span>
+        <span><small>WRITE TO US</small><strong>deliciouskitchen@food.com</strong></span>
+        <span class="contact-arrow" aria-hidden="true">↗</span>
+    </a>
+</section>
+<footer><a class="footer-brand" href="#"><span class="brand-mark">DK</span> Delicious Kitchen</a><p>Good food brings us together.</p><small>© 2026 Delicious Kitchen. Made with care.</small></footer>
+<script src="script.js"></script>
+</body>
+</html>
